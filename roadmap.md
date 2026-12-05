@@ -151,3 +151,10 @@
 - [x] Working channel registration and channel invite counting
 - [x] Characters cheapest first, cleaner perks
 - [x] Cleaner Pass requirements with background-free icons; home icon tiles
+
+## New independent CEYO application
+- [ ] Fresh isolated CEYO tables and functions without importing player balances
+- [ ] Clean home image cards and pure black dark background
+- [ ] Rankings with names, photos and clickable channels
+- [ ] Automatic channel registration on bot promotion, permissions and confirmation
+- [ ] Tests, browser verification and commit
