@@ -982,6 +982,7 @@ export type Database = {
           chat_id: number
           created_at: string
           day: string
+          slot: number
           status: string
           updated_at: string
         }
@@ -990,6 +991,7 @@ export type Database = {
           chat_id: number
           created_at?: string
           day: string
+          slot?: number
           status?: string
           updated_at?: string
         }
@@ -997,6 +999,7 @@ export type Database = {
           chat_id?: number
           created_at?: string
           day?: string
+          slot?: number
           status?: string
           updated_at?: string
         }

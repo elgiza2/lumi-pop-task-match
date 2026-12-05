@@ -80,8 +80,9 @@ export const dailyPosts = [
   },
 ];
 
-export const postForDay = (date: Date) => {
-  const post = dailyPosts[date.getUTCDay() % dailyPosts.length] ?? dailyPosts[0];
+/** Slot 0 is the morning post, slot 1 the evening post; they never repeat on the same day. */
+export const postForDay = (date: Date, slot: 0 | 1 = 0) => {
+  const post = dailyPosts[(date.getUTCDay() + slot * 3) % dailyPosts.length] ?? dailyPosts[0];
   if (!post) throw new Error("Daily post is missing.");
   return {
     photo: new URL(post.image, MINI_APP_URL).href,
