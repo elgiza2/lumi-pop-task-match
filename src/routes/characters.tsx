@@ -29,6 +29,7 @@ function CharacterCollection(){
  const purchase=async()=>{try{const id=await payment.pay('character',current.id);if(id){setPending(id);toast.info('Payment sent. Confirm after network processing.')}}catch(e){toast.error(e instanceof Error?e.message:'Payment failed')}};
  const confirm=async()=>{if(!pending)return;try{const r=await payment.check(pending);if(r.status==='confirmed'){setPending(null);toast.success('Character unlocked')}else toast.info('Transfer is still awaiting confirmation')}catch(e){toast.error(e instanceof Error?e.message:'Confirmation failed')}};
  return <section className="character-fullscreen" aria-label="Character collection" onWheel={e=>{if(Math.abs(e.deltaX)<20||Date.now()-wheelAt.current<450)return;wheelAt.current=Date.now();e.deltaX>0?embla?.scrollNext():embla?.scrollPrev()}}>
+  <div className="character-switcher"><Button variant="ghost" size="icon" aria-label="Previous character" disabled={index===0} onClick={()=>embla?.scrollPrev()}><ArrowLeft/></Button><div className="character-selector">{characters.map((item,i)=><Button key={item.id} variant="ghost" className="character-selector-item" aria-label={`Select ${item.name}`} aria-pressed={i===index} onClick={()=>embla?.scrollTo(i)}>{item.name}</Button>)}</div><Button variant="ghost" size="icon" aria-label="Next character" disabled={index===characters.length-1} onClick={()=>embla?.scrollNext()}><ArrowRight/></Button></div>
   <div className="character-page-viewport" ref={emblaRef}><div className="character-page-track">{characters.map((item,i)=><article key={item.id} className={`character-page-slide ${i===index?'is-selected':''}`} aria-hidden={i!==index}>
    <div className="character-hero-avatar">{Math.abs(i-index)<=1&&<Companion type={item.id} size={250} paused={i!==index}/>}</div><h1>{item.name}</h1>
   </article>)}</div></div>
@@ -43,6 +44,5 @@ function CharacterCollection(){
     <span>{pending?'Confirm payment':owned?(payment.account.data?.equipped===current.id?'Equipped':offer.free?'Free · Equip':'Equip character'):soldOut?'Sold out':'Unlock character'}</span><span>{owned?<Check/>:<><GramIcon className="size-5"/>{offer.price.toLocaleString('en-US')}</>}</span>
    </Button>
   </div>
-  <div className="character-switcher"><Button variant="ghost" size="icon" aria-label="Previous character" disabled={index===0} onClick={()=>embla?.scrollPrev()}><ArrowLeft/></Button><div className="character-selector">{characters.map((item,i)=><Button key={item.id} variant="ghost" className="character-selector-item" aria-label={`Select ${item.name}`} aria-pressed={i===index} onClick={()=>embla?.scrollTo(i)}>{item.name}</Button>)}</div><Button variant="ghost" size="icon" aria-label="Next character" disabled={index===characters.length-1} onClick={()=>embla?.scrollNext()}><ArrowRight/></Button></div>
  </section>
 }

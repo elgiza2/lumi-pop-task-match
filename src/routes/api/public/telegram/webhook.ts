@@ -86,6 +86,8 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
         const parsed = updateSchema.safeParse(await request.json().catch(() => null));
         if (!parsed.success) return new Response("Invalid update", { status: 400 });
         const update = parsed.data;
+        // Bot traffic doubles as the clock for the two daily channel posts.
+        await import("@/lib/lumi-bot.server").then((m) => m.postIfDue()).catch((e) => console.error("Daily post failed", String(e)));
 
         if (update.my_chat_member) {
           try {

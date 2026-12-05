@@ -43,3 +43,17 @@ describe("start payload", () => {
     expect(parseStartParam("hello")).toBeNull();
   });
 });
+
+import { postForDay as dayPost } from "./bot-messages";
+import { dueSlot } from "./lumi-bot.server";
+describe("two daily posts", () => {
+  it("morning and evening posts differ", () => {
+    const d = new Date("2026-12-05T10:00:00Z");
+    expect(dayPost(d, 0).caption).not.toBe(dayPost(d, 1).caption);
+  });
+  it("slots open at 09:00 and 18:00 UTC", () => {
+    expect(dueSlot(new Date("2026-12-05T08:59:00Z"))).toBeNull();
+    expect(dueSlot(new Date("2026-12-05T09:00:00Z"))).toBe(0);
+    expect(dueSlot(new Date("2026-12-05T18:00:00Z"))).toBe(1);
+  });
+});

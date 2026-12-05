@@ -8,7 +8,7 @@ export const Route = createFileRoute("/api/public/jobs/daily-post")({
         const failure = await authenticateCronRequest(request);
         if (failure) return failure;
         if (
-          !z.object({ kind: z.literal("daily") }).safeParse(await request.json().catch(() => null))
+          !z.object({ kind: z.literal("daily"), slot: z.union([z.literal(0), z.literal(1)]).default(0) }).safeParse(await request.json().catch(() => null))
             .success
         )
           return new Response("Invalid request", { status: 400 });
