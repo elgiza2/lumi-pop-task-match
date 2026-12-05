@@ -1,32 +1,30 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { BadgeCheck, ScanLine, WalletCards, Aperture, Globe, ChevronRight, Zap } from "lucide-react";
+import { BadgeCheck, ScanLine, WalletCards, Aperture, Globe, ChevronRight, Zap, Send, Map, Timer, UserPlus } from "lucide-react";
 import { AppScreen } from "@/components/gram/AppScreen";
 import { Button } from "@/components/ui/button";
 import { GramIcon } from "@/components/gram/GramIcon";
 import { useMining } from "@/hooks/use-mining";
 import { useCeyoAccount } from "@/hooks/use-ceyo-account";
 import { nextSessionReward, sessionProgress, SESSION_MS } from "@/lib/mining";
-import { COMMUNITY_URL, CEYO_SITE, APP_LINK } from "@/lib/bot";
+import { COMMUNITY_URL, CEYO_SITE, inviteLink } from "@/lib/bot";
 import { CONTEST_POOL, campaignRemaining, CAMPAIGN_STARTED_AT, experienceHead } from "@/lib/experience";
 import { getTelegramUser, getWebApp, openTelegramLink, type TgUser } from "@/lib/telegram";
 import coinArt from "@/assets/ceyo/coin.png.asset.json";
-import storyArt from "@/assets/ceyo/start.jpg.asset.json";
-import communityArt from "@/assets/ceyo/community.jpg.asset.json";
-import roadmapArt from "@/assets/ceyo/roadmap.jpg.asset.json";
-import listingArt from "@/assets/ceyo/listing.jpg.asset.json";
-import friendsArt from "@/assets/ceyo/friends.jpg.asset.json";
+import storyArt from "@/assets/ceyo/story.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => experienceHead("Mining", "Your CEYO balance, spins, wallet and whitelist prizes."),
   component: HomePage,
 });
 
+/** Shares the custom story image with the signed-in user's own invite link. */
 function shareStory() {
   const app = getWebApp() as { shareToStory?: (url: string, o?: object) => void } | null;
+  const link = inviteLink(getTelegramUser()?.id ?? null);
   const media = new URL(storyArt.url, window.location.origin).href;
-  if (app?.shareToStory) app.shareToStory(media, { text: "Mining CEYO 👻", widget_link: { url: APP_LINK, name: "Open CEYO" } });
-  else openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(APP_LINK)}`);
+  if (app?.shareToStory) app.shareToStory(media, { text: `Mining CEYO with me 👻 ${link}`, widget_link: { url: link, name: "Join CEYO" } });
+  else openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent("Mining CEYO with me")}`);
 }
 
 function HomePage() {
@@ -84,20 +82,18 @@ function HomePage() {
           <ChevronRight className="size-5 text-muted-foreground" />
         </Link>
 
-        <section className="promo-grid" data-enter>
-          <Button variant="ghost" className="promo-card" onClick={() => openTelegramLink(COMMUNITY_URL)}>
-            <img src={communityArt.url} alt="" loading="lazy" /><h3>Community</h3>
+        <section className="cx-tiles" data-enter>
+          <Button variant="ghost" className="cx-tile" onClick={() => openTelegramLink(COMMUNITY_URL)}>
+            <Send /><span><strong>Community</strong><small>@ceyomini</small></span>
           </Button>
-          <Link to="/roadmap" className="promo-card">
-            <img src={roadmapArt.url} alt="" loading="lazy" /><h3>Roadmap</h3>
+          <Link to="/roadmap" className="cx-tile">
+            <Map /><span><strong>Roadmap</strong><small>2026 – 2027</small></span>
           </Link>
-          <div className="promo-card">
-            <img src={listingArt.url} alt="" loading="lazy" />
-            <h3>{Math.floor(left / 86400)}d {String(Math.floor((left % 86400) / 3600)).padStart(2, "0")}:{String(Math.floor((left % 3600) / 60)).padStart(2, "0")}:{String(left % 60).padStart(2, "0")}</h3>
-            <span className="promo-sub">CEYO lists on TON</span>
+          <div className="cx-tile">
+            <Timer /><span><strong>{Math.floor(left / 86400)}d {String(Math.floor((left % 86400) / 3600)).padStart(2, "0")}:{String(Math.floor((left % 3600) / 60)).padStart(2, "0")}:{String(left % 60).padStart(2, "0")}</strong><small>Until listing</small></span>
           </div>
-          <Link to="/invite" className="promo-card">
-            <img src={friendsArt.url} alt="" loading="lazy" /><h3>Invite</h3>
+          <Link to="/invite" className="cx-tile">
+            <UserPlus /><span><strong>Invite</strong><small>Free spin per friend</small></span>
           </Link>
         </section>
       </div>

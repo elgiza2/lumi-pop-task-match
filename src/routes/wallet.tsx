@@ -37,7 +37,11 @@ import {
 import { shortAddress, withdrawalFeeTx } from "@/lib/payments";
 import { rewardImages } from "@/lib/reward-images";
 import { haptic } from "@/lib/telegram";
+import { toast } from "sonner";
 
+
+/** Withdrawals are paused by the owner; flip to true to reopen them. */
+const WITHDRAWALS_OPEN = false;
 
 export const Route = createFileRoute("/wallet")({
   head: () => ({
@@ -127,6 +131,10 @@ function WalletPage() {
             label="Withdraw"
             onClick={() => {
               haptic("medium");
+              if (!WITHDRAWALS_OPEN) {
+                toast.info("Withdrawals are closed for now. Your balance is safe.");
+                return;
+              }
               setSheet("withdraw");
             }}
           >
@@ -142,6 +150,11 @@ function WalletPage() {
             <ArrowDownUp className="h-6 w-6" />
           </Action>
         </div>
+        {!WITHDRAWALS_OPEN && (
+          <p className="mx-auto mt-4 max-w-sm text-center text-xs text-muted-foreground">
+            Withdrawals are temporarily closed. Your balance keeps growing and stays safe.
+          </p>
+        )}
       </section>
 
       <div className="mt-9 flex items-center justify-between px-1" data-enter>

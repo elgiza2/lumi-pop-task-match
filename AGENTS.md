@@ -60,3 +60,5 @@ use the editor.
 - The app background is React Bits GradientASCII mounted once in ThemeProvider (lazy, client-only); it replaced Heatwave.
 - Paid task campaigns publish straight into lumi_tasks inside ceyo_settle_order, so a task appears only after network-verified payment.
 - The free character is defined once as FREE_CHARACTER in character-purchase.ts; server ownership checks use it.
+- Rankings and channel registration live in src/lib/community.*; channels are verified via Telegram (bot admin + caller admin) and channel invites use the `ch<uuid-hex>` start payload, bound only for brand-new players — keeps channel scores tamper-resistant.
+- Character page sorts a copy of `characters` by price; the shared `characters` order stays untouched because other screens index it.

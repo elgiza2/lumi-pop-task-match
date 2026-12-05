@@ -141,3 +141,13 @@
 - [ ] Theme entire app per character and reposition notifications
 - [ ] Extend authorized /101 admin with payment history and bot entry; refresh start photo/bold/custom emojis
 - [ ] Run rule tests and browser flows; commit all changes
+
+## Dec 2026 owner requests
+- [x] Close withdrawals
+- [x] Clean roadmap with real Dec 2026 → 2027 timeline
+- [x] Story share with custom image and the user's invite link
+- [x] Clean image-free Spins page
+- [x] Real users in Top (ranked by friends, then balance)
+- [x] Working channel registration and channel invite counting
+- [x] Characters cheapest first, cleaner perks
+- [x] Cleaner Pass requirements with background-free icons; home icon tiles

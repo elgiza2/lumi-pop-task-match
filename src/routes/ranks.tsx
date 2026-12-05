@@ -1,192 +1,110 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import {
-  Trophy,
-  Users,
-  Megaphone,
-  Plus,
-  ChevronRight,
-  ShieldCheck,
-  Send,
-  Link as LinkIcon,
-  X,
-  Check,
-} from "lucide-react";
+import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { Users, Megaphone, Plus, ShieldCheck, Copy, Check, Loader2 } from "lucide-react";
+import { toast } from "sonner";
 import { AppScreen } from "@/components/gram/AppScreen";
-import { PageHeader } from "@/components/experience/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Drawer, DrawerContent, DrawerTitle, DrawerDescription } from "@/components/ui/drawer";
-import {
-  channelUsername,
-  CONTEST_POOL,
-  TOP_PRIZES,
-  experienceHead,
-} from "@/lib/experience";
+import { channelUsername, CONTEST_POOL, TOP_PRIZES, experienceHead } from "@/lib/experience";
 import { BOT_USERNAME } from "@/lib/bot";
 import { GramIcon } from "@/components/gram/GramIcon";
-import { Companion } from "@/components/experience/Companion";
+import { useCeyoAccount } from "@/hooks/use-ceyo-account";
+import { readContestRankings, readMyChannel, addMyChannel } from "@/lib/community.functions";
+import { channelInviteLink } from "@/lib/community";
+
 export const Route = createFileRoute("/ranks")({
-  head: () =>
-    experienceHead(
-      "Rankings",
-      "The CEYO community competition. 30,000 GRAM for top users and channels.",
-    ),
+  head: () => experienceHead("Rankings", "The CEYO community competition. 30,000 GRAM for top users and channels."),
   component: RanksPage,
 });
+
+const initials = (name: string) => (Array.from(name.trim())[0] ?? "?").toUpperCase();
+
 function RanksPage() {
   const [tab, setTab] = useState<"users" | "channels">("users");
-  const [open, setOpen] = useState(false);
-  const [username, setUsername] = useState("");
-  const [draft, setDraft] = useState("");
-  const [error, setError] = useState("");
-  useEffect(() => setDraft(localStorage.getItem("lumi-channel-draft") ?? ""), []);
-  const save = () => {
-    const clean = channelUsername(username);
-    if (!clean) {
-      setError("Enter a public channel username, such as @mychannel.");
-      return;
-    }
-    localStorage.setItem("lumi-channel-draft", clean);
-    setDraft(clean);
-    setOpen(false);
-    setError("");
-  };
+  const read = useServerFn(readContestRankings);
+  const rankings = useQuery({ queryKey: ["contest-rankings"], queryFn: () => read(), staleTime: 30000, refetchInterval: 60000 });
+  const rows = tab === "users"
+    ? (rankings.data?.users ?? []).map((u) => ({ key: `${u.name}-${u.points}-${u.coins}`, name: u.name || "Player", sub: `${u.coins.toLocaleString("en-US")} CEYO`, points: u.points, unit: "friends" }))
+    : (rankings.data?.channels ?? []).map((c) => ({ key: c.username, name: c.name, sub: `@${c.username} · ${c.members.toLocaleString("en-US")} members`, points: c.points, unit: "joined" }));
   return (
     <AppScreen>
-
-      <section className="contest-band" data-enter>
-        <div className="mt-4 flex items-baseline gap-2">
-          <h2>{CONTEST_POOL.toLocaleString("en-US")}</h2>
-          <span className="prize-currency"><GramIcon className="size-6" />GRAM</span>
-        </div>
-
+      <section className="cx-pool" data-enter>
+        <small>Prize pool</small>
+        <h2>{CONTEST_POOL.toLocaleString("en-US")} <span><GramIcon className="size-6" />GRAM</span></h2>
       </section>
-      <div className="segmented-control mt-6 ranking-tabs" role="tablist" aria-label="Rankings" data-tab={tab}>
-        <span className="ranking-tab-indicator" aria-hidden="true" />
-        <Button
-          role="tab"
-          aria-selected={tab === "users"}
-          variant="ghost"
-          className={tab === "users" ? "selected" : ""}
-          onClick={() => setTab("users")}
-        >
-          <Users /> Top users
-        </Button>
-        <Button
-          role="tab"
-          aria-selected={tab === "channels"}
-          variant="ghost"
-          className={tab === "channels" ? "selected" : ""}
-          onClick={() => setTab("channels")}
-        >
-          <Megaphone /> Top channels
-        </Button>
+      <div className="cx-tabs" role="tablist" aria-label="Rankings">
+        <button role="tab" aria-selected={tab === "users"} onClick={() => setTab("users")}><Users />Top users</button>
+        <button role="tab" aria-selected={tab === "channels"} onClick={() => setTab("channels")}><Megaphone />Top channels</button>
       </div>
-      <section key={tab} role="tabpanel" className="mt-6 earn-panel" data-enter>
-        {tab === "users" ? (
-          <>
-            <div className="ranking-podium">
-              <span className="podium second">
-                <Companion type="drop" size={70} paused />
-                <small>02</small>
-                <b className="podium-prize"><GramIcon className="size-3.5" />{TOP_PRIZES[1]?.toLocaleString("en-US")}</b>
-              </span>
-              <span className="podium first">
-                <Companion type="star" size={100} paused />
-                <small>01</small>
-                <b className="podium-prize"><GramIcon className="size-3.5" />{TOP_PRIZES[0]?.toLocaleString("en-US")}</b>
-              </span>
-              <span className="podium third">
-                <Companion type="flower" size={70} paused />
-                <small>03</small>
-                <b className="podium-prize"><GramIcon className="size-3.5" />{TOP_PRIZES[2]?.toLocaleString("en-US")}</b>
-              </span>
-            </div>
-            <div className="empty-ranking">
-              <h3>No ranked users yet</h3>
-              
-            </div>
-          </>
-        ) : (
-          <>
-            <div className="flex items-center justify-between">
-              <h2 className="section-label">COMMUNITY CHANNELS</h2>
-              <Button
-                variant="secondary"
-                size="sm"
-                className="rounded-full text-primary"
-                onClick={() => setOpen(true)}
-              >
-                <Plus /> Add channel
-              </Button>
-            </div>
-            {draft ? (
-              <div className="channel-draft">
-                <span className="row-icon">
-                  <Megaphone />
-                </span>
-                <span>
-                  <strong>@{draft}</strong>
-                  <small>Draft · not registered yet</small>
-                </span>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  title="Remove draft"
-                  onClick={() => {
-                    localStorage.removeItem("lumi-channel-draft");
-                    setDraft("");
-                  }}
-                >
-                  <X />
-                </Button>
-              </div>
-            ) : (
-              <div className="empty-ranking">
-                <Megaphone className="mx-auto mb-4 size-9 text-muted-foreground" />
-                <h3>Your channel belongs here</h3>
-                
-              </div>
-            )}
-
-          </>
-        )}
+      {tab === "channels" && <MyChannel />}
+      <section key={tab} role="tabpanel" className="cx-board" data-enter>
+        {rankings.isLoading ? <p className="cx-empty"><Loader2 className="animate-spin" /></p>
+          : rankings.error ? <p className="cx-empty" role="alert">Rankings are unavailable. Try again shortly.</p>
+          : rows.length === 0 ? <p className="cx-empty">{tab === "users" ? "No ranked players yet" : "No channels yet — add yours first"}</p>
+          : <ol>{rows.map((row, i) => (
+              <li key={row.key} className={i < 3 ? `cx-top cx-top-${i + 1}` : ""}>
+                <span className="cx-place">{i + 1}</span>
+                <span className="cx-avatar">{initials(row.name)}</span>
+                <span className="cx-name"><strong>{row.name}</strong><small>{row.sub}</small></span>
+                <span className="cx-score"><strong>{row.points.toLocaleString("en-US")}</strong><small>{TOP_PRIZES[i] ? <><GramIcon className="size-3" />{TOP_PRIZES[i]?.toLocaleString("en-US")}</> : row.unit}</small></span>
+              </li>))}</ol>}
       </section>
+    </AppScreen>
+  );
+}
+
+function MyChannel() {
+  const account = useCeyoAccount();
+  const readMine = useServerFn(readMyChannel);
+  const add = useServerFn(addMyChannel);
+  const client = useQueryClient();
+  const mine = useQuery({ queryKey: ["my-channel", Boolean(account.initData)], queryFn: () => readMine({ data: { initData: account.initData } }), enabled: Boolean(account.initData) });
+  const [open, setOpen] = useState(false);
+  const [username, setUsername] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const submit = async () => {
+    const clean = channelUsername(username);
+    if (!clean) { toast.error("Enter a public channel username, such as @mychannel."); return; }
+    if (!account.initData) { toast.error("Open CEYO in Telegram to add your channel."); return; }
+    setBusy(true);
+    try {
+      await add({ data: { initData: account.initData, username: clean } });
+      await mine.refetch();
+      await client.invalidateQueries({ queryKey: ["contest-rankings"] });
+      setOpen(false); setUsername("");
+      toast.success("Channel added to the ranking");
+    } catch (e) { toast.error(e instanceof Error ? e.message : "Could not add the channel"); }
+    finally { setBusy(false); }
+  };
+  const channel = mine.data;
+  const link = channel ? channelInviteLink(channel.code) : null;
+  return (
+    <>
+      {channel && link ? (
+        <div className="cx-mine">
+          <div><strong>{channel.title}</strong><small>@{channel.username} · {channel.joined} joined through your link</small></div>
+          <Button variant="secondary" className="rounded-full" onClick={() => { void navigator.clipboard.writeText(link); setCopied(true); setTimeout(() => setCopied(false), 1500); }}>
+            {copied ? <Check /> : <Copy />}{copied ? "Copied" : "Copy link"}
+          </Button>
+        </div>
+      ) : (
+        <Button className="cx-add" variant="secondary" onClick={() => setOpen(true)}><Plus />Add your channel</Button>
+      )}
       <Drawer shouldScaleBackground={false} open={open} onOpenChange={setOpen}>
         <DrawerContent className="ceyo-sheet">
           <DrawerTitle>Add your channel</DrawerTitle>
-          <DrawerDescription>
-            Prepare your channel now. Registration and posting are not active yet.
-          </DrawerDescription>
-          <div className="feature-rows">
-            <div>
-              <ShieldCheck className="size-5 text-primary" />
-              <span>
-                <strong>Add @{BOT_USERNAME}</strong>
-                <small>Make the bot an admin with posting permission</small>
-              </span>
-            </div>
-          </div>
-          <label htmlFor="channel-name" className="text-sm font-medium">
-            Public channel
-          </label>
-          <input
-            id="channel-name"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            placeholder="@yourchannel"
-            className="channel-input"
-          />
-          {error && (
-            <p role="alert" className="text-sm text-destructive">
-              {error}
-            </p>
-          )}
-          <Button onClick={save} className="primary-action">
-            <Check /> Save draft
-          </Button>
+          <DrawerDescription>Every new player who joins through your channel link counts toward your rank.</DrawerDescription>
+          <ol className="cx-steps">
+            <li><ShieldCheck />Add @{BOT_USERNAME} to your channel as an admin</li>
+            <li><Megaphone />Enter the channel's public username below</li>
+          </ol>
+          <input id="channel-name" aria-label="Public channel" value={username} onChange={(e) => setUsername(e.target.value)} placeholder="@yourchannel" className="channel-input" />
+          <Button onClick={() => void submit()} disabled={busy} className="primary-action">{busy ? <Loader2 className="animate-spin" /> : <Check />}Verify and add</Button>
         </DrawerContent>
       </Drawer>
-    </AppScreen>
+    </>
   );
 }

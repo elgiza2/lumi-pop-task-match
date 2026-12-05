@@ -7,13 +7,15 @@ import {toast} from 'sonner';
 import {AppScreen} from '@/components/gram/AppScreen';
 import {Button} from '@/components/ui/button';
 import {useCharacter} from '@/components/experience/ThemeProvider';
-import {characters,experienceHead} from '@/lib/experience';
+import {characters as allCharacters,experienceHead} from '@/lib/experience';
 import {characterPurchase} from '@/lib/character-purchase';
 import {GramIcon} from '@/components/gram/GramIcon';
 import {Companion} from '@/components/experience/Companion';
 import {useCeyoPayment} from '@/hooks/use-ceyo-account';
 import {useQuery} from '@tanstack/react-query';
 import {readCeyoAvailability,saveCeyoCharacter} from '@/lib/ceyo.functions';
+/** Cheapest first: the free character, then ascending GRAM price. */
+const characters=[...allCharacters].sort((a,b)=>characterPurchase(a.id).price-characterPurchase(b.id).price);
 export const Route=createFileRoute('/characters')({head:()=>experienceHead('Characters','Choose your original CEYO companion and pay securely in GRAM.'),component:CharactersPage});
 function CharactersPage(){const {ready}=useCharacter();return <AppScreen>{ready?<CharacterCollection/>:<div className="character-fullscreen"/>}</AppScreen>}
 function CharacterCollection(){
@@ -22,7 +24,7 @@ function CharacterCollection(){
  const [emblaRef,embla]=useEmblaCarousel({align:'center',containScroll:false,startIndex:index});
  const wheelAt=useRef(0);const [pending,setPending]=useState<string|null>(null);
  useEffect(()=>{if(!embla)return;const change=()=>{const i=embla.selectedScrollSnap();setIndex(i);const item=characters[i];if(item)select(item.id)};embla.on('select',change);return()=>{embla.off('select',change)}},[embla,select]);
- const current=characters[index]??characters[0];const offer=characterPurchase(current.id);const owned=payment.account.data?.owned.includes(current.id)??offer.free;
+ const current=characters[index]??allCharacters[0];const offer=characterPurchase(current.id);const owned=payment.account.data?.owned.includes(current.id)??offer.free;
  const stock=availability.data?.characters.find(x=>x.character_id===current.id);const soldOut=stock?.capacity!=null&&stock.claimed>=stock.capacity;
  const purchase=async()=>{try{const id=await payment.pay('character',current.id);if(id){setPending(id);toast.info('Payment sent. Confirm after network processing.')}}catch(e){toast.error(e instanceof Error?e.message:'Payment failed')}};
  const confirm=async()=>{if(!pending)return;try{const r=await payment.check(pending);if(r.status==='confirmed'){setPending(null);toast.success('Character unlocked')}else toast.info('Transfer is still awaiting confirmation')}catch(e){toast.error(e instanceof Error?e.message:'Confirmation failed')}};
@@ -31,12 +33,12 @@ function CharacterCollection(){
    <div className="character-hero-avatar">{Math.abs(i-index)<=1&&<Companion type={item.id} size={250} paused={i!==index}/>}</div><h1>{item.name}</h1>
   </article>)}</div></div>
   <div className="character-offer" key={current.id}>
-   <div className="character-upgrades">
-    <div><strong>+{offer.upgrades.mining}%</strong><span><Pickaxe/>Mining</span></div>
-    <div><strong>+{offer.upgrades.spins}</strong><span><RotateCw/>Daily spins</span></div>
-    <div><strong>+{offer.upgrades.rewards}%</strong><span><Gem/>Spin rewards</span></div>
-   </div>
-   {!offer.free&&<div className="character-rarity"><div><Gem/><strong>{current.rarity} edition</strong><span>{stock?`${stock.claimed.toLocaleString()} / ${stock.capacity?.toLocaleString()} claimed`:'Checking availability'}</span></div><p>Rare NFT at airdrop <small>Planned · allocation not guaranteed</small></p>{stock?.capacity&&<progress value={stock.claimed} max={stock.capacity}/>}</div>}
+   <ul className="cx-perks" aria-label="Character perks">
+    <li><span><Pickaxe/>Mining speed</span><strong>{offer.upgrades.mining?`+${offer.upgrades.mining}%`:'Base'}</strong></li>
+    <li><span><RotateCw/>Free spins / day</span><strong>{offer.upgrades.spins?`+${offer.upgrades.spins}`:'—'}</strong></li>
+    <li><span><Gem/>Spin rewards</span><strong>{offer.upgrades.rewards?`+${offer.upgrades.rewards}%`:'—'}</strong></li>
+   </ul>
+   {!offer.free&&<div className="cx-edition"><div><strong>{current.rarity}</strong><span>{stock?.capacity?`${stock.claimed.toLocaleString()} / ${stock.capacity.toLocaleString()} claimed`:'Checking availability'}</span></div>{stock?.capacity?<progress value={stock.claimed} max={stock.capacity}/>:null}</div>}
    <Button className="character-buy" disabled={payment.busy||(!owned&&soldOut)} onClick={()=>{if(pending){void confirm();return}if(owned){if(!payment.account.initData){toast.error('Open CEYO in Telegram to equip your character');return}void save({data:{initData:payment.account.initData,character:current.id}}).then(async()=>{await payment.account.refetch();toast.success('Character equipped')}).catch(e=>toast.error(e.message));return}void purchase()}}>
     <span>{pending?'Confirm payment':owned?(payment.account.data?.equipped===current.id?'Equipped':offer.free?'Free · Equip':'Equip character'):soldOut?'Sold out':'Unlock character'}</span><span>{owned?<Check/>:<><GramIcon className="size-5"/>{offer.price.toLocaleString('en-US')}</>}</span>
    </Button>

@@ -122,6 +122,8 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
           try {
             const { registerTelegramPlayer } = await import("@/lib/referrals.server");
             await registerTelegramPlayer(chatId, firstName, parseStartParam(text));
+            const { bindChannelReferral } = await import("@/lib/community.server");
+            await bindChannelReferral(chatId, text.split(/\s+/)[1] ?? "");
             const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
             await supabaseAdmin.from("lumi_players").update({ subscribed: true }).eq("id", chatId);
           } catch {
