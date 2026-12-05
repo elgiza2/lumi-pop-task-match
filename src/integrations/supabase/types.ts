@@ -389,6 +389,801 @@ export type Database = {
           },
         ]
       }
+      ceyo_v2_ad_views: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          id: string
+          placement: string
+          player_id: number
+          updated_at: string
+          zone_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          placement: string
+          player_id: number
+          updated_at?: string
+          zone_id?: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          id?: string
+          placement?: string
+          player_id?: number
+          updated_at?: string
+          zone_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "new_lumi_ad_views_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "ceyo_v2_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ceyo_v2_campaigns: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          order_id: string
+          player_id: number
+          status: string
+          target_users: number
+          updated_at: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          name?: string
+          order_id: string
+          player_id: number
+          status?: string
+          target_users?: number
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          order_id?: string
+          player_id?: number
+          status?: string
+          target_users?: number
+          updated_at?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "new_ceyo_campaigns_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "ceyo_v2_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "new_ceyo_campaigns_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "ceyo_v2_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ceyo_v2_channel_deliveries: {
+        Row: {
+          channel_id: number
+          created_at: string
+          day: string
+          slot: number
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          channel_id: number
+          created_at?: string
+          day: string
+          slot: number
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          channel_id?: number
+          created_at?: string
+          day?: string
+          slot?: number
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "new_lumi_channel_deliveries_channel_id_fkey"
+            columns: ["channel_id"]
+            isOneToOne: false
+            referencedRelation: "ceyo_v2_channels"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ceyo_v2_channel_referrals: {
+        Row: {
+          channel_id: number
+          created_at: string
+          player_id: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          channel_id: number
+          created_at?: string
+          player_id: number
+          updated_at?: string
+        }
+        Update: {
+          channel_id?: number
+          created_at?: string
+          player_id?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "new_lumi_channel_referrals_channel_id_fkey"
+            columns: ["channel_id"]
+            isOneToOne: false
+            referencedRelation: "ceyo_v2_channels"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "new_lumi_channel_referrals_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: true
+            referencedRelation: "ceyo_v2_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ceyo_v2_channels: {
+        Row: {
+          active: boolean
+          created_at: string
+          id: number
+          invite_url: string | null
+          member_count: number
+          owner_id: number
+          owner_notified_at: string | null
+          photo_url: string | null
+          referral_code: string
+          title: string
+          updated_at: string
+          username: string
+          verified_at: string
+          welcome_message_id: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          created_at?: string
+          id: number
+          invite_url?: string | null
+          member_count?: number
+          owner_id: number
+          owner_notified_at?: string | null
+          photo_url?: string | null
+          referral_code?: string
+          title: string
+          updated_at?: string
+          username: string
+          verified_at?: string
+          welcome_message_id?: number | null
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          id?: number
+          invite_url?: string | null
+          member_count?: number
+          owner_id?: number
+          owner_notified_at?: string | null
+          photo_url?: string | null
+          referral_code?: string
+          title?: string
+          updated_at?: string
+          username?: string
+          verified_at?: string
+          welcome_message_id?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "new_lumi_channels_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "ceyo_v2_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ceyo_v2_character_catalog: {
+        Row: {
+          capacity: number | null
+          character_id: string
+          created_at: string
+          daily_spins: number
+          mining_percent: number
+          rewards_percent: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          capacity?: number | null
+          character_id: string
+          created_at?: string
+          daily_spins: number
+          mining_percent: number
+          rewards_percent: number
+          updated_at?: string
+        }
+        Update: {
+          capacity?: number | null
+          character_id?: string
+          created_at?: string
+          daily_spins?: number
+          mining_percent?: number
+          rewards_percent?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      ceyo_v2_character_ownership: {
+        Row: {
+          character_id: string
+          created_at: string
+          order_id: string | null
+          player_id: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          character_id: string
+          created_at?: string
+          order_id?: string | null
+          player_id: number
+          updated_at?: string
+        }
+        Update: {
+          character_id?: string
+          created_at?: string
+          order_id?: string | null
+          player_id?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "new_ceyo_character_ownership_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "ceyo_v2_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "new_ceyo_character_ownership_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "ceyo_v2_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ceyo_v2_game_runs: {
+        Row: {
+          created_at: string
+          finished_at: string | null
+          game: string
+          id: string
+          player_id: number
+          score: number | null
+          seed: number
+          started_at: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          finished_at?: string | null
+          game: string
+          id?: string
+          player_id: number
+          score?: number | null
+          seed?: number
+          started_at?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          finished_at?: string | null
+          game?: string
+          id?: string
+          player_id?: number
+          score?: number | null
+          seed?: number
+          started_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "new_lumi_game_runs_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "ceyo_v2_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ceyo_v2_orders: {
+        Row: {
+          amount_nano: number
+          created_at: string
+          details: NonNullable<Json>
+          expires_at: string
+          id: string
+          item: string
+          kind: string
+          player_id: number
+          reward: number
+          status: string
+          transaction_hash: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount_nano: number
+          created_at?: string
+          details?: NonNullable<Json>
+          expires_at?: string
+          id?: string
+          item: string
+          kind: string
+          player_id: number
+          reward?: number
+          status?: string
+          transaction_hash?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount_nano?: number
+          created_at?: string
+          details?: NonNullable<Json>
+          expires_at?: string
+          id?: string
+          item?: string
+          kind?: string
+          player_id?: number
+          reward?: number
+          status?: string
+          transaction_hash?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "new_ceyo_orders_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "ceyo_v2_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ceyo_v2_pass_completions: {
+        Row: {
+          created_at: string
+          player_id: number
+          requirement_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          player_id: number
+          requirement_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          player_id?: number
+          requirement_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "new_ceyo_pass_completions_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "ceyo_v2_players"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "new_ceyo_pass_completions_requirement_id_fkey"
+            columns: ["requirement_id"]
+            isOneToOne: false
+            referencedRelation: "ceyo_v2_pass_requirements"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ceyo_v2_pass_requirements: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          image_url: string | null
+          kind: string
+          published: boolean
+          title: string
+          updated_at: string
+          url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          amount?: number
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          kind: string
+          published?: boolean
+          title: string
+          updated_at?: string
+          url?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          kind?: string
+          published?: boolean
+          title?: string
+          updated_at?: string
+          url?: string | null
+        }
+        Relationships: []
+      }
+      ceyo_v2_passes: {
+        Row: {
+          created_at: string
+          player_id: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          player_id: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          player_id?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "new_ceyo_passes_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: true
+            referencedRelation: "ceyo_v2_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ceyo_v2_payments: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+          player_id: number
+          reference: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          kind: string
+          player_id: number
+          reference: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+          player_id?: number
+          reference?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "new_lumi_payments_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "ceyo_v2_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ceyo_v2_players: {
+        Row: {
+          character_id: string
+          created_at: string
+          first_name: string
+          id: number
+          photo_url: string | null
+          referrer_id: number | null
+          state: NonNullable<Json>
+          subscribed: boolean
+          updated_at: string
+          username: string | null
+          verified_at: string | null
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          character_id?: string
+          created_at?: string
+          first_name?: string
+          id: number
+          photo_url?: string | null
+          referrer_id?: number | null
+          state?: NonNullable<Json>
+          subscribed?: boolean
+          updated_at?: string
+          username?: string | null
+          verified_at?: string | null
+          version?: number
+        }
+        Update: {
+          character_id?: string
+          created_at?: string
+          first_name?: string
+          id?: number
+          photo_url?: string | null
+          referrer_id?: number | null
+          state?: NonNullable<Json>
+          subscribed?: boolean
+          updated_at?: string
+          username?: string | null
+          verified_at?: string | null
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "new_lumi_players_referrer_id_fkey"
+            columns: ["referrer_id"]
+            isOneToOne: false
+            referencedRelation: "ceyo_v2_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ceyo_v2_post_deliveries: {
+        Row: {
+          chat_id: number
+          created_at: string
+          day: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          chat_id: number
+          created_at?: string
+          day: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          chat_id?: number
+          created_at?: string
+          day?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      ceyo_v2_referral_rewards: {
+        Row: {
+          coins: number
+          created_at: string
+          referred_id: number
+          referrer_id: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          coins: number
+          created_at?: string
+          referred_id: number
+          referrer_id: number
+          updated_at?: string
+        }
+        Update: {
+          coins?: number
+          created_at?: string
+          referred_id?: number
+          referrer_id?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "new_lumi_referral_rewards_referred_id_fkey"
+            columns: ["referred_id"]
+            isOneToOne: true
+            referencedRelation: "ceyo_v2_players"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "new_lumi_referral_rewards_referrer_id_fkey"
+            columns: ["referrer_id"]
+            isOneToOne: false
+            referencedRelation: "ceyo_v2_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ceyo_v2_spins: {
+        Row: {
+          created_at: string
+          id: string
+          mode: string
+          order_id: string | null
+          player_id: number
+          referral_id: number | null
+          reward: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          mode: string
+          order_id?: string | null
+          player_id: number
+          referral_id?: number | null
+          reward: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          mode?: string
+          order_id?: string | null
+          player_id?: number
+          referral_id?: number | null
+          reward?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "new_ceyo_spins_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "ceyo_v2_orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "new_ceyo_spins_player_id_fkey"
+            columns: ["player_id"]
+            isOneToOne: false
+            referencedRelation: "ceyo_v2_players"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "new_ceyo_spins_referral_id_fkey"
+            columns: ["referral_id"]
+            isOneToOne: true
+            referencedRelation: "ceyo_v2_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ceyo_v2_tasks: {
+        Row: {
+          created_at: string
+          handle: string
+          id: string
+          image_url: string | null
+          kind: string
+          title: string
+          updated_at: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          handle?: string
+          id: string
+          image_url?: string | null
+          kind: string
+          title: string
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          handle?: string
+          id?: string
+          image_url?: string | null
+          kind?: string
+          title?: string
+          updated_at?: string
+          url?: string
+        }
+        Relationships: []
+      }
+      ceyo_v2_telegram_roles: {
+        Row: {
+          created_at: string
+          role: string
+          updated_at: string
+          user_id: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          role: string
+          updated_at?: string
+          user_id: number
+        }
+        Update: {
+          created_at?: string
+          role?: string
+          updated_at?: string
+          user_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "new_lumi_telegram_roles_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "ceyo_v2_players"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ceyo_v2_user_roles: {
+        Row: {
+          created_at: string
+          role: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          role: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          role?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       clau_ad_views: {
         Row: {
           completed_at: string | null
@@ -8392,6 +9187,48 @@ export type Database = {
         Returns: Json
       }
       ceyo_settle_order: {
+        Args: {
+          p_hash: string
+          p_order: string
+          p_player: number
+          p_reward: number
+        }
+        Returns: Json
+      }
+      ceyo_v2_character_spin: {
+        Args: { p_player: number; p_reward: number }
+        Returns: Json
+      }
+      ceyo_v2_claim_pass: { Args: { p_player: number }; Returns: boolean }
+      ceyo_v2_confirm_ad: { Args: { p_view: string }; Returns: boolean }
+      ceyo_v2_contest_rankings: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      ceyo_v2_credit_referrals: {
+        Args: { p_coin_price: number; p_referrer: number }
+        Returns: number
+      }
+      ceyo_v2_finish_game: {
+        Args: {
+          p_id: number
+          p_run: string
+          p_score: number
+          p_state: Json
+          p_version: number
+        }
+        Returns: boolean
+      }
+      ceyo_v2_is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      ceyo_v2_referral_spin: {
+        Args: { p_player: number; p_reward: number }
+        Returns: Json
+      }
+      ceyo_v2_save_state: {
+        Args: { p_id: number; p_state: Json; p_version: number }
+        Returns: boolean
+      }
+      ceyo_v2_settle_order: {
         Args: {
           p_hash: string
           p_order: string
