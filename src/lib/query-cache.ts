@@ -5,8 +5,8 @@ import tasksArt from "@/assets/pengu/tasks-penguin.webp.asset.json";
 import flightArt from "@/assets/pengu/game-flight.webp.asset.json";
 import g2048Art from "@/assets/pengu/game-2048.webp.asset.json";
 
-const KEY = "lumi-cache-v1";
-const CACHED = new Set(["lumi-mining", "lumi-tasks", "prices", "telegram-referrals"]);
+const KEY = "ceyo-v2-cache-v1";
+const CACHED = new Set(["ceyo-v2-mining", "ceyo-v2-tasks", "prices", "ceyo-v2-referrals"]);
 
 /** Browser-only: shows last-known data instantly on every page, then refreshes from the server. */
 export function persistQueries(client: QueryClient) {

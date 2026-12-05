@@ -58,7 +58,10 @@ use the editor.
 - Use the shared CharacterMark glyph for companion navigation and shortcuts, keeping character identity consistent without extra WebGL instances.
 - Keep homepage artwork shared with destination pages through asset pointers; presentation-only changes must preserve mining and payment authorization.
 - The app background is React Bits GradientASCII mounted once in ThemeProvider (lazy, client-only); it replaced Heatwave.
-- Paid task campaigns publish straight into lumi_tasks inside ceyo_settle_order, so a task appears only after network-verified payment.
+- All application tables and RPCs use the ceyo_v2_ namespace, including roles; legacy tables are never read or modified so this application has independent balances and entitlements.
+- Paid task campaigns publish straight into the dedicated tasks table inside the dedicated settlement RPC, so a task appears only after network-verified payment.
+- Telegram my_chat_member deliveries register channels only after live bot publishing and actor admin checks; public avatar routes return image bytes without exposing bot credentials.
+- Browser query persistence and character selection use a versioned app namespace so imported cache cannot display legacy balances.
 - The free character is defined once as FREE_CHARACTER in character-purchase.ts; server ownership checks use it.
 - Rankings and channel registration live in src/lib/community.*; channels are verified via Telegram (bot admin + caller admin) and channel invites use the `ch<uuid-hex>` start payload, bound only for brand-new players — keeps channel scores tamper-resistant.
 - Character page sorts a copy of `characters` by price; the shared `characters` order stays untouched because other screens index it.

@@ -14,7 +14,7 @@ export function useReferrals() {
     return () => clearInterval(timer);
   }, []);
   const query = useQuery({
-    queryKey: ["telegram-referrals", initData],
+    queryKey: ["ceyo-v2-referrals", initData],
     queryFn: () => sync({ data: { initData } }),
     enabled: Boolean(initData),
     refetchInterval: 30000,

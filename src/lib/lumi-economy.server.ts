@@ -30,7 +30,7 @@ export async function performMiningAction(data: {
   if (data.action === "game") {
     if (!data.proof || !data.game) throw new Error("Game session required.");
     const { data: run, error } = await supabaseAdmin
-      .from("lumi_game_runs")
+      .from("ceyo_v2_game_runs")
       .select("*")
       .eq("id", data.proof.runId)
       .eq("player_id", user.id)
@@ -51,7 +51,7 @@ export async function performMiningAction(data: {
   if (data.action === "fee" || data.action === "purchase") {
     if (!data.reference) throw new Error("Payment reference required.");
     const { error } = await supabaseAdmin
-      .from("lumi_payments")
+      .from("ceyo_v2_payments")
       .insert({
         player_id: user.id,
         kind: data.action === "fee" ? "fee" : "nft",
@@ -65,7 +65,7 @@ export async function performMiningAction(data: {
   let reward = 0;
   if (data.action === "task") {
     const { data: task } = await supabaseAdmin
-      .from("lumi_tasks")
+      .from("ceyo_v2_tasks")
       .select("*")
       .eq("id", data.taskId ?? "")
       .maybeSingle();
@@ -105,14 +105,14 @@ export async function performMiningAction(data: {
     if (next === state && data.action !== "game") return state;
     const { data: saved, error } =
       data.action === "game" && data.proof
-        ? await supabaseAdmin.rpc("lumi_finish_game", {
+        ? await supabaseAdmin.rpc("ceyo_v2_finish_game", {
             p_id: user.id,
             p_run: data.proof.runId,
             p_version: version,
             p_state: JSON.parse(JSON.stringify(next)),
             p_score: verifiedScore,
           })
-        : await supabaseAdmin.rpc("lumi_save_state", {
+        : await supabaseAdmin.rpc("ceyo_v2_save_state", {
             p_id: user.id,
             p_version: version,
             p_state: JSON.parse(JSON.stringify(next)),

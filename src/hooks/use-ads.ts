@@ -15,9 +15,9 @@ export function useAds(placement:AdPlacement) {
     if(!sdk)throw new Error('Ads are unavailable right now. Try again.');
     if(!initData)throw new Error('Open Lumi from Telegram to watch rewarded ads.');
     setBusy(true);setPending(false);
-    try {const view=await start({data:{initData,placement}});const previous=client.getQueryData<{adsWatched:number}>(['lumi-mining'])?.adsWatched ?? 0;await sdk({ymid:view.id,requestVar:placement});
+    try {const view=await start({data:{initData,placement}});const previous=client.getQueryData<{adsWatched:number}>(['ceyo-v2-mining'])?.adsWatched ?? 0;await sdk({ymid:view.id,requestVar:placement});
       // The SDK completion alone cannot authorize a financial entitlement.
-      for(let attempt=0;attempt<6;attempt++){const state=await read({data:{initData}});client.setQueryData(['lumi-mining'],state);if(state.adsWatched>previous){toast.success('Ad confirmed.');return;}await new Promise(resolve=>setTimeout(resolve,1500));}
+      for(let attempt=0;attempt<6;attempt++){const state=await read({data:{initData}});client.setQueryData(['ceyo-v2-mining'],state);if(state.adsWatched>previous){toast.success('Ad confirmed.');return;}await new Promise(resolve=>setTimeout(resolve,1500));}
       setPending(true);toast.info('Ad completed. Waiting for Monetag confirmation.');
     }finally{setBusy(false);}
   };

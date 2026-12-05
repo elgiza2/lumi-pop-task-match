@@ -3,6 +3,9 @@ import { z } from "zod";
 const userSchema = z.object({
   id: z.number().int().positive().safe(),
   first_name: z.string().max(256),
+  last_name: z.string().max(256).optional(),
+  username: z.string().max(64).optional(),
+  photo_url: z.string().url().max(2048).optional(),
   is_bot: z.literal(false).optional(),
 });
 const encoder = new TextEncoder();

@@ -25,7 +25,7 @@ export const useMining = () => {
     return () => clearInterval(id);
   }, []);
   const query = useQuery({
-    queryKey: ["lumi-mining"],
+    queryKey: ["ceyo-v2-mining"],
     queryFn: () => read({ data: { initData } }),
     enabled: Boolean(initData),
     staleTime: 15000,
@@ -34,7 +34,7 @@ export const useMining = () => {
   const mutation = useMutation({
     mutationFn: (data: Omit<Parameters<typeof miningAction>[0]["data"], "initData">) =>
       act({ data: { ...data, initData } }),
-    onSuccess: (state) => client.setQueryData(["lumi-mining"], state),
+    onSuccess: (state) => client.setQueryData(["ceyo-v2-mining"], state),
     onError: (error) => toast.error(error.message),
   });
   const run = useCallback(

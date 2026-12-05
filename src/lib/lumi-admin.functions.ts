@@ -22,24 +22,24 @@ export const adminOverview = createServerFn({ method: "POST" })
     await requireLumiAdmin(data.initData);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const [players, tasks, games, payments, posts, pendingAccounts, ads, orders, passes] = await Promise.all([
-      supabaseAdmin.from("lumi_players").select("id", { count: "exact", head: true }),
-      supabaseAdmin.from("lumi_tasks").select("*").order("created_at").limit(200),
+      supabaseAdmin.from("ceyo_v2_players").select("id", { count: "exact", head: true }),
+      supabaseAdmin.from("ceyo_v2_tasks").select("*").order("created_at").limit(200),
       supabaseAdmin
-        .from("lumi_game_runs")
+        .from("ceyo_v2_game_runs")
         .select("id", { count: "exact", head: true })
         .not("finished_at", "is", null),
       supabaseAdmin
-        .from("lumi_payments")
+        .from("ceyo_v2_payments")
         .select("id", { count: "exact", head: true })
         .eq("status", "pending"),
       supabaseAdmin
-        .from("lumi_post_deliveries")
+        .from("ceyo_v2_post_deliveries")
         .select("id:chat_id", { count: "exact", head: true })
         .eq("status", "sent"),
-      supabaseAdmin.from("lumi_players").select("id,first_name,created_at").is("verified_at",null).order("created_at").limit(100),
-      supabaseAdmin.from("lumi_ad_views").select("id",{count:"exact",head:true}).not("completed_at","is",null),
-      supabaseAdmin.from("ceyo_orders").select("id,player_id,kind,item,amount_nano,status,created_at,transaction_hash").order("created_at",{ascending:false}).limit(100),
-      supabaseAdmin.from("ceyo_passes").select("player_id",{count:"exact",head:true}),
+      supabaseAdmin.from("ceyo_v2_players").select("id,first_name,created_at").is("verified_at",null).order("created_at").limit(100),
+      supabaseAdmin.from("ceyo_v2_ad_views").select("id",{count:"exact",head:true}).not("completed_at","is",null),
+      supabaseAdmin.from("ceyo_v2_orders").select("id,player_id,kind,item,amount_nano,status,created_at,transaction_hash").order("created_at",{ascending:false}).limit(100),
+      supabaseAdmin.from("ceyo_v2_passes").select("player_id",{count:"exact",head:true}),
     ]);
     if ([players, tasks, games, payments, posts, pendingAccounts, ads, orders, passes].some((result) => result.error))
       throw new Error("Could not load admin statistics.");
@@ -66,7 +66,7 @@ export const saveAdminTask = createServerFn({ method: "POST" })
     const { requireLumiAdmin } = await import("./lumi-admin.server");
     await requireLumiAdmin(data.initData);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("lumi_tasks").upsert({ ...data.task, image_url: data.task.image_url ?? null });
+    const { error } = await supabaseAdmin.from("ceyo_v2_tasks").upsert({ ...data.task, image_url: data.task.image_url ?? null });
     if (error) throw new Error("Could not save task.");
     return { ok: true };
   });
@@ -76,7 +76,7 @@ export const deleteAdminTask = createServerFn({ method: "POST" })
     const { requireLumiAdmin } = await import("./lumi-admin.server");
     await requireLumiAdmin(data.initData);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("lumi_tasks").delete().eq("id", data.id);
+    const { error } = await supabaseAdmin.from("ceyo_v2_tasks").delete().eq("id", data.id);
     if (error) throw new Error("Could not delete task.");
     return { ok: true };
   });
@@ -92,6 +92,6 @@ export const publishDailyPost = createServerFn({ method: "POST" })
 export const verifyAdminAccount=createServerFn({method:"POST"}).inputValidator(identity.extend({playerId:z.number().int().positive().max(Number.MAX_SAFE_INTEGER)})).handler(async({data})=>{
   const {requireLumiAdmin}=await import("./lumi-admin.server");await requireLumiAdmin(data.initData);
   const {supabaseAdmin}=await import("@/integrations/supabase/client.server");
-  const {error}=await supabaseAdmin.from("lumi_players").update({verified_at:new Date().toISOString()}).eq("id",data.playerId).is("verified_at",null);
+  const {error}=await supabaseAdmin.from("ceyo_v2_players").update({verified_at:new Date().toISOString()}).eq("id",data.playerId).is("verified_at",null);
   if(error)throw new Error("Could not verify account.");return {ok:true};
 });

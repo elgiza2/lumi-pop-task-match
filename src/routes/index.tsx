@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { BadgeCheck, ScanLine, WalletCards, Aperture, Globe, ChevronRight, Zap, Send, Map, Timer, UserPlus } from "lucide-react";
+import { BadgeCheck, ScanLine, WalletCards, Aperture, Globe, ChevronRight, Zap } from "lucide-react";
 import { AppScreen } from "@/components/gram/AppScreen";
 import { Button } from "@/components/ui/button";
 import { GramIcon } from "@/components/gram/GramIcon";
@@ -12,6 +12,10 @@ import { CONTEST_POOL, campaignRemaining, CAMPAIGN_STARTED_AT, experienceHead } 
 import { getTelegramUser, getWebApp, openTelegramLink, type TgUser } from "@/lib/telegram";
 import coinArt from "@/assets/ceyo/coin.png.asset.json";
 import storyArt from "@/assets/ceyo/story.jpg.asset.json";
+import communityArt from "@/assets/home/community.webp.asset.json";
+import roadmapArt from "@/assets/home/roadmap.webp.asset.json";
+import countdownArt from "@/assets/home/countdown.webp.asset.json";
+import inviteArt from "@/assets/home/invite.webp.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => experienceHead("Mining", "Your CEYO balance, spins, wallet and whitelist prizes."),
@@ -84,16 +88,16 @@ function HomePage() {
 
         <section className="cx-tiles" data-enter>
           <Button variant="ghost" className="cx-tile" onClick={() => openTelegramLink(COMMUNITY_URL)}>
-            <Send /><span><strong>Community</strong><small>@ceyomini</small></span>
+            <img src={communityArt.url} alt="" width="600" height="600" /><span><strong>Community</strong><small>@ceyomini</small></span>
           </Button>
           <Link to="/roadmap" className="cx-tile">
-            <Map /><span><strong>Roadmap</strong><small>2026 – 2027</small></span>
+            <img src={roadmapArt.url} alt="" width="600" height="600" /><span><strong>Roadmap</strong><small>2026 – 2027</small></span>
           </Link>
           <div className="cx-tile">
-            <Timer /><span><strong>{Math.floor(left / 86400)}d {String(Math.floor((left % 86400) / 3600)).padStart(2, "0")}:{String(Math.floor((left % 3600) / 60)).padStart(2, "0")}:{String(left % 60).padStart(2, "0")}</strong><small>Until listing</small></span>
+            <img src={countdownArt.url} alt="" width="600" height="600" /><span><strong>{Math.floor(left / 86400)}d {String(Math.floor((left % 86400) / 3600)).padStart(2, "0")}:{String(Math.floor((left % 3600) / 60)).padStart(2, "0")}:{String(left % 60).padStart(2, "0")}</strong><small>Until listing</small></span>
           </div>
           <Link to="/invite" className="cx-tile">
-            <UserPlus /><span><strong>Invite</strong><small>Free spin per friend</small></span>
+            <img src={inviteArt.url} alt="" width="600" height="600" /><span><strong>Invite</strong><small>Free spin per friend</small></span>
           </Link>
         </section>
       </div>

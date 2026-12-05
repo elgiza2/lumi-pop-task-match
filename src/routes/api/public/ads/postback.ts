@@ -10,5 +10,5 @@ export const Route=createFileRoute('/api/public/ads/postback')({server:{handlers
   const input=schema.safeParse(Object.fromEntries(params));if(!input.success)return new Response('Invalid ad event',{status:400});
   if(!isConfirmedAdEvent(input.data.event_type,input.data.reward_event_type))return Response.json({ok:true,ignored:true});
   const {supabaseAdmin}=await import('@/integrations/supabase/client.server');
-  const {data,error}=await supabaseAdmin.rpc('lumi_confirm_ad',{p_view:input.data.ymid});if(error)return new Response('Could not confirm ad',{status:503});return Response.json({ok:true,confirmed:data});
+  const {data,error}=await supabaseAdmin.rpc('ceyo_v2_confirm_ad',{p_view:input.data.ymid});if(error)return new Response('Could not confirm ad',{status:503});return Response.json({ok:true,confirmed:data});
 }}}});

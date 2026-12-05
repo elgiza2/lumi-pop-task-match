@@ -3,10 +3,10 @@ import { supabase } from "@/integrations/supabase/client";
 import type { GramTask } from "@/lib/tasks";
 export const useTasks = () => {
   const query = useQuery({
-    queryKey: ["lumi-tasks"],
+    queryKey: ["ceyo-v2-tasks"],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from("lumi_tasks")
+        .from("ceyo_v2_tasks")
         .select("id,title,handle,url,kind,image_url")
         .order("created_at")
         .limit(200);

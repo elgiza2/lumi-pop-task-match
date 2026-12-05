@@ -28,7 +28,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [colors, setColors] = useState<string[]>([]);
   const [reduced, setReduced] = useState(false);
   useEffect(() => {
-    const saved = localStorage.getItem("lumi-character");
+    const saved = localStorage.getItem("ceyo-v2-character");
     const found = characters.find((x) => x.id === saved);
     if (found) setCharacter(found.id);
     setReady(true);
@@ -42,7 +42,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     if (!ready) return;
     const selected = characters.find((x) => x.id === character);
     document.documentElement.dataset["character"] = selected?.theme ?? "aqua";
-    localStorage.setItem("lumi-character", character);
+    localStorage.setItem("ceyo-v2-character", character);
     const style = getComputedStyle(document.documentElement);
     setColors(
       ["--wave-one", "--wave-two", "--wave-three"].map((x) => style.getPropertyValue(x).trim()),

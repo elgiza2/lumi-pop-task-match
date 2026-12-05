@@ -11,7 +11,7 @@ export function useCeyoAccount(){
 }
 export function useCeyoPayment(){
  const account=useCeyoAccount();const [wallet]=useTonConnectUI();const create=useServerFn(createCeyoOrder);const confirm=useServerFn(confirmCeyoOrder);const client=useQueryClient();const [busy,setBusy]=useState(false);
- async function refresh(){await Promise.all([client.invalidateQueries({queryKey:['ceyo-account']}),client.invalidateQueries({queryKey:['lumi-mining']}),client.invalidateQueries({queryKey:['ceyo-availability']})]);}
+ async function refresh(){await Promise.all([client.invalidateQueries({queryKey:['ceyo-account']}),client.invalidateQueries({queryKey:['ceyo-v2-mining']}),client.invalidateQueries({queryKey:['ceyo-availability']})]);}
  async function check(orderId:string){setBusy(true);try{const result=await confirm({data:{initData:account.initData,orderId}});await refresh();return result;}finally{setBusy(false);}}
  async function pay(kind:'character'|'campaign'|'spin'|'pass',item:string,url?:string,name?:string){
   if(!account.initData)throw new Error('Open CEYO in Telegram to pay.');

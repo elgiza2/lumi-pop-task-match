@@ -15,7 +15,7 @@ export async function requireLumiAdmin(initData: string) {
     })) as { status: string };
     if (member.status !== "creator") throw new Error("Admin access is required.");
     const { error } = await supabaseAdmin
-      .from("lumi_telegram_roles")
+      .from("ceyo_v2_telegram_roles")
       .upsert({ user_id: user.id, role: "admin" });
     if (error) throw new Error("Could not verify admin access.");
     return;
@@ -32,7 +32,7 @@ export async function requireLumiAdmin(initData: string) {
   const { data, error } = await client.auth.getUser(authorization.slice(7));
   if (error || !data.user) throw new Error("Sign in to access admin.");
   const { data: role, error: roleError } = await client
-    .from("user_roles")
+    .from("ceyo_v2_user_roles")
     .select("role")
     .eq("user_id", data.user.id)
     .eq("role", "admin")

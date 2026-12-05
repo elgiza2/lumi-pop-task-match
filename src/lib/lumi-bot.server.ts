@@ -35,7 +35,7 @@ export async function sendDailyPosts(launch = false) {
     failed = 0;
   const send = async (chatId: number) => {
     const { error: reserved } = await supabaseAdmin
-      .from("lumi_post_deliveries")
+      .from("ceyo_v2_post_deliveries")
       .insert({ day, chat_id: chatId });
     if (reserved?.code === "23505") return;
     if (reserved) throw new Error("Could not record post delivery.");
@@ -48,7 +48,7 @@ export async function sendDailyPosts(launch = false) {
         reply_markup: { inline_keyboard: post.keyboard },
       });
       await supabaseAdmin
-        .from("lumi_post_deliveries")
+        .from("ceyo_v2_post_deliveries")
         .update({ status: "sent" })
         .eq("day", day)
         .eq("chat_id", chatId);
@@ -56,20 +56,20 @@ export async function sendDailyPosts(launch = false) {
     } catch (error) {
       failed++;
       await supabaseAdmin
-        .from("lumi_post_deliveries")
+        .from("ceyo_v2_post_deliveries")
         .delete()
         .eq("day", day)
         .eq("chat_id", chatId);
       // A blocked bot cannot contact this user until they send /start again.
       if (chatId > 0 && String(error).includes("[403]"))
-        await supabaseAdmin.from("lumi_players").update({ subscribed: false }).eq("id", chatId);
+        await supabaseAdmin.from("ceyo_v2_players").update({ subscribed: false }).eq("id", chatId);
       console.error("Daily Telegram delivery failed", String(error));
     }
   };
   await send(community.id);
   for (let offset = 0; ; offset += 100) {
     const { data, error } = await supabaseAdmin
-      .from("lumi_players")
+      .from("ceyo_v2_players")
       .select("id")
       .eq("subscribed", true)
       .order("id")

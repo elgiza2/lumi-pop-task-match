@@ -56,6 +56,12 @@ const telegramMessage = z.object({
   text: z.string().max(4096).optional(),
 });
 const updateSchema = z.object({
+  update_id: z.number().int().optional(),
+  my_chat_member: z.object({
+    chat: z.object({ id: z.number().int(), type: z.string() }),
+    from: z.object({ id: z.number().int().positive() }),
+    new_chat_member: z.object({ status: z.string(), can_post_messages: z.boolean().optional() }),
+  }).optional(),
   message: telegramMessage.optional(),
   edited_message: telegramMessage.optional(),
   callback_query: z.object({ id: z.string().max(256) }).optional(),
@@ -81,6 +87,17 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
         if (!parsed.success) return new Response("Invalid update", { status: 400 });
         const update = parsed.data;
 
+        if (update.my_chat_member) {
+          try {
+            const { handleChannelMembership } = await import("@/lib/community.server");
+            await handleChannelMembership(update.my_chat_member);
+            return Response.json({ ok: true });
+          } catch (error) {
+            console.error("Channel registration failed", String(error));
+            return Response.json({ ok: false, error: "Channel registration unavailable" }, { status: 503 });
+          }
+        }
+
         if (update?.callback_query?.id) {
           await callTelegram(token, "answerCallbackQuery", {
             callback_query_id: update.callback_query.id,
@@ -97,7 +114,7 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
         if (message?.chat.type !== "private") return Response.json({ ok: true, ignored: true });
         if (/^\/stop\b/i.test(text)) {
           const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-          await supabaseAdmin.from("lumi_players").update({ subscribed: false }).eq("id", chatId);
+          await supabaseAdmin.from("ceyo_v2_players").update({ subscribed: false }).eq("id", chatId);
           await callTelegram(token, "sendMessage", {
             chat_id: chatId,
             text: "Daily posts stopped. Send /start to subscribe again.",
@@ -121,11 +138,11 @@ export const Route = createFileRoute("/api/public/telegram/webhook")({
         ) {
           try {
             const { registerTelegramPlayer } = await import("@/lib/referrals.server");
-            await registerTelegramPlayer(chatId, firstName, parseStartParam(text));
+            await registerTelegramPlayer(chatId, firstName, parseStartParam(text), { username: message.from?.username });
             const { bindChannelReferral } = await import("@/lib/community.server");
             await bindChannelReferral(chatId, text.split(/\s+/)[1] ?? "");
             const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-            await supabaseAdmin.from("lumi_players").update({ subscribed: true }).eq("id", chatId);
+            await supabaseAdmin.from("ceyo_v2_players").update({ subscribed: true }).eq("id", chatId);
           } catch {
             // Non-2xx makes Telegram retry instead of silently losing the invitation.
             return Response.json(

@@ -43,7 +43,7 @@ export const beginGame = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const seed = crypto.getRandomValues(new Uint32Array(1))[0] ?? 1;
     const { data: run, error } = await supabaseAdmin
-      .from("lumi_game_runs")
+      .from("ceyo_v2_game_runs")
       .insert({ player_id: user.id, game: data.game, seed })
       .select("id,seed")
       .single();

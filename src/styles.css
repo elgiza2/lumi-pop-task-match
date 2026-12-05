@@ -2824,8 +2824,16 @@ li[data-status="done"] .cx-period em { color: var(--primary); }
 .cx-reqs .ios-row + .ios-row::before { left: 1rem; }
 
 .cx-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.cx-tile { height: auto; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 18px; padding: 16px; border-radius: 20px; text-align: left; white-space: normal; background: color-mix(in oklab, var(--card) 85%, transparent); border: 1px solid var(--border); }
+.cx-tile { height: auto; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 0; padding: 0; overflow: hidden; border-radius: 8px; text-align: left; white-space: normal; background: var(--card); border: 1px solid var(--border); }
+.cx-tile > img { display: block; width: 100%; aspect-ratio: 1.25; height: auto; object-fit: cover; }
+.cx-tile > span { padding: 12px; gap: 3px; }
 .cx-tile > svg { width: 22px; height: 22px; color: var(--primary); }
 .cx-tile span { display: flex; flex-direction: column; min-width: 0; }
 .cx-tile strong { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .cx-tile small { font-size: 11px; color: var(--muted-foreground); }
+
+:root, html[data-character] { --background: oklch(0 0 0); }
+.heatwave-background { background: var(--background); }
+.cx-avatar { object-fit: cover; flex-shrink: 0; }
+.cx-name[href] { cursor: pointer; }
+.cx-name[href]:hover strong { color: var(--primary); }

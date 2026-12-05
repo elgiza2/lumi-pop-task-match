@@ -1,0 +1,1 @@
+ALTER FUNCTION public.ceyo_v2_is_admin() SECURITY INVOKER; CREATE INDEX ceyo_v2_channel_referrals_channel_idx ON public.ceyo_v2_channel_referrals(channel_id); CREATE INDEX ceyo_v2_channels_owner_idx ON public.ceyo_v2_channels(owner_id); CREATE INDEX ceyo_v2_players_referrer_idx ON public.ceyo_v2_players(referrer_id);
