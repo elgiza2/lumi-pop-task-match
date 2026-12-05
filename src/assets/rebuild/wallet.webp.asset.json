@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "asset_id": "40ba9e53-0c90-4090-8e3a-797082289e21",
-  "project_id": "e0dc1c31-0657-4ef9-83f3-05519debe836",
-  "url": "/__l5e/assets-v1/40ba9e53-0c90-4090-8e3a-797082289e21/open-wallet.webp",
-  "r2_key": "a/v1/e0dc1c31-0657-4ef9-83f3-05519debe836/40ba9e53-0c90-4090-8e3a-797082289e21/open-wallet.webp",
-  "original_filename": "open-wallet.webp",
+  "asset_id": "729b24b4-5845-4647-8d3b-e52e1e0203ee",
+  "project_id": "309d1e56-81fd-472e-9e55-5b65e433e496",
+  "url": "/__l5e/assets-v1/729b24b4-5845-4647-8d3b-e52e1e0203ee/wallet.webp",
+  "r2_key": "a/v1/309d1e56-81fd-472e-9e55-5b65e433e496/729b24b4-5845-4647-8d3b-e52e1e0203ee/wallet.webp",
+  "original_filename": "wallet.webp",
   "size": 91308,
   "content_type": "image/webp",
-  "created_at": "2026-12-05T02:43:54Z"
+  "created_at": "2026-12-05T17:09:14Z"
 }
