@@ -1,0 +1,10 @@
+import {it,expect} from 'vitest';
+import {validOrderTransaction,type ChainTransaction} from './ceyo-chain';
+const recipient='UQCaWjsGzw2hgiU4zP9VrLjcXgKTwN_DKvpV9lyQZoxoN_9C';
+const order={id:'invoice',amount_nano:1000000000,created_at:'2026-12-05T04:00:00Z',expires_at:'2026-12-05T04:30:00Z'};
+const now=Date.parse('2026-12-05T04:02:00Z');
+const tx:ChainTransaction={hash:'abc',success:true,utime:Date.parse('2026-12-05T04:01:00Z')/1000,in_msg:{value:1000000000,destination:{address:recipient},decoded_body:{text:'CEYO:invoice'}}};
+it('accepts the correct 1 GRAM invoice only after confirmation delay',()=>expect(validOrderTransaction(tx,order,recipient,now)).toBe(true));
+it('rejects wrong amount and wrong invoice',()=>{expect(validOrderTransaction({...tx,in_msg:{...tx.in_msg,value:100}},order,recipient,now)).toBe(false);expect(validOrderTransaction({...tx,in_msg:{...tx.in_msg,decoded_body:{text:'CEYO:other'}}},order,recipient,now)).toBe(false)});
+it('rejects failed or bounced transfers',()=>{expect(validOrderTransaction({...tx,success:false},order,recipient,now)).toBe(false);expect(validOrderTransaction({...tx,in_msg:{...tx.in_msg,bounced:true}},order,recipient,now)).toBe(false)});
+it('rejects expired and not-yet-final transfers',()=>{expect(validOrderTransaction({...tx,utime:now/1000},order,recipient,now)).toBe(false);expect(validOrderTransaction({...tx,utime:Date.parse(order.expires_at)/1000+1},order,recipient,now+3600000)).toBe(false)});

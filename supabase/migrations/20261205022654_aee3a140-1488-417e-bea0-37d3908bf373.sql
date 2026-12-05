@@ -1,0 +1,16 @@
+CREATE TABLE public.lumi_channels (id bigint PRIMARY KEY, owner_id bigint NOT NULL REFERENCES public.lumi_players(id), title text NOT NULL, username text NOT NULL, referral_code uuid NOT NULL DEFAULT gen_random_uuid() UNIQUE, member_count integer NOT NULL DEFAULT 0, active boolean NOT NULL DEFAULT true, verified_at timestamptz NOT NULL DEFAULT now(), created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
+GRANT ALL ON public.lumi_channels TO service_role;
+ALTER TABLE public.lumi_channels ENABLE ROW LEVEL SECURITY;
+CREATE TABLE public.lumi_channel_referrals (player_id bigint PRIMARY KEY REFERENCES public.lumi_players(id), channel_id bigint NOT NULL REFERENCES public.lumi_channels(id), created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now());
+GRANT ALL ON public.lumi_channel_referrals TO service_role;
+ALTER TABLE public.lumi_channel_referrals ENABLE ROW LEVEL SECURITY;
+CREATE TABLE public.lumi_channel_deliveries (channel_id bigint NOT NULL REFERENCES public.lumi_channels(id), day date NOT NULL, slot integer NOT NULL CHECK (slot IN (0,1)), status text NOT NULL DEFAULT 'pending', created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(channel_id,day,slot));
+GRANT ALL ON public.lumi_channel_deliveries TO service_role;
+ALTER TABLE public.lumi_channel_deliveries ENABLE ROW LEVEL SECURITY;
+CREATE FUNCTION public.lumi_touch_channel_updated() RETURNS trigger LANGUAGE plpgsql SET search_path=public AS $$ BEGIN NEW.updated_at=now(); RETURN NEW; END; $$;
+CREATE TRIGGER lumi_channels_updated BEFORE UPDATE ON public.lumi_channels FOR EACH ROW EXECUTE FUNCTION public.lumi_touch_channel_updated();
+CREATE TRIGGER lumi_channel_referrals_updated BEFORE UPDATE ON public.lumi_channel_referrals FOR EACH ROW EXECUTE FUNCTION public.lumi_touch_channel_updated();
+CREATE TRIGGER lumi_channel_deliveries_updated BEFORE UPDATE ON public.lumi_channel_deliveries FOR EACH ROW EXECUTE FUNCTION public.lumi_touch_channel_updated();
+CREATE FUNCTION public.lumi_contest_rankings() RETURNS jsonb LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT jsonb_build_object('users',coalesce((SELECT jsonb_agg(row_to_json(r)) FROM (SELECT p.first_name AS name, count(f.id)::int AS points FROM public.lumi_players p JOIN public.lumi_players f ON f.referrer_id=p.id AND f.verified_at IS NOT NULL GROUP BY p.id,p.first_name ORDER BY count(f.id) DESC,p.id LIMIT 100) r),'[]'::jsonb),'channels',coalesce((SELECT jsonb_agg(row_to_json(r)) FROM (SELECT c.title AS name,c.username,c.member_count AS members,count(p.id)::int AS points FROM public.lumi_channels c LEFT JOIN public.lumi_channel_referrals f ON f.channel_id=c.id LEFT JOIN public.lumi_players p ON p.id=f.player_id AND p.verified_at IS NOT NULL WHERE c.active GROUP BY c.id ORDER BY count(p.id) DESC,c.member_count DESC,c.id LIMIT 100) r),'[]'::jsonb)); $$;
+REVOKE ALL ON FUNCTION public.lumi_contest_rankings() FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.lumi_contest_rankings() TO service_role;

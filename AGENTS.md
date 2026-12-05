@@ -28,3 +28,35 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Welcome balance is disabled; server-owned balances start at zero to respect removal of the bonus.
+- Keep generated STONE imagery in asset pointers and reuse the shared mint mark across navigation and balances so branding stays consistent.
+- Use shared reward-image pointers for game artwork across the five screens; global semantic tokens control the reference-inspired theme.
+
+- Mini games live in src/components/games; best scores are local while reward balances are server-owned, replay-verified, single-use per issued session and capped by UTC day.
+- Telegram identity comes only from signed initData or authenticated webhook deliveries; privileged data stays in server-only helpers.
+- Admin task writes require a database admin role or a freshly verified Telegram community owner; the /101 UI is not an authorization boundary.
+- Bot credentials use encrypted environment secrets; the bot label is separate and never alters the token.
+- Wallet submissions are pending payments, not verified ownership or withdrawal eligibility.
+
+- Telegram welcome photos upload JPEG bytes and fail retryably instead of substituting text, so gated image URLs cannot silently remove the requested photo.
+- TON wallet metadata uses a public API manifest and public asset pointer icon; preview connections use the stable dev API because regular pages may be hosting-gated.
+- Query data for mining, tasks, prices and referrals is mirrored to localStorage (src/lib/query-cache.ts) so pages paint instantly; the server stays the source of truth and refreshes it.
+- The background video and noise filter render once in __root, never per page, so navigation doesn't reload them.
+
+- The experience uses a root-mounted character theme provider and React Bits Heatwave; keep browser-only avatars and WebGL lazy behind ClientOnly so SSR remains safe.
+- Main navigation has five destinations; referrals and tasks share a reusable task section, and financial entitlements must not be granted by preview interactions.
+- Campaign countdowns use a fixed shared start timestamp, never a per-visitor start, so reloads preserve the listing deadline.
+- Render avatars through the shared client-only Companion boundary using the library's native palette; background colors must not darken character artwork.
+- Character browsing uses full-slide Embla gestures; purchase presentation stays separate from verified ownership and mining rewards to prevent preview purchases granting entitlements.
+- Keep the root navigation mounted and collapse it only on the character screen; shared task artwork and actions must remain consistent on both task destinations.
+
+- Campaign submission drafts stay separate from admin-published tasks; browser drafts cannot charge fees, publish campaigns, issue Passes or credit referral spins, so deferred integrations never create financial entitlements.
+
+- Paid GRAM entitlements use native TON transfers with server-created memo invoices, network verification and atomic settlement; wallet approval alone never grants items.
+- Spin prizes are selected server-side; referral spins are consumed once per verified referral, and the browser only animates committed results.
+- Use the shared CharacterMark glyph for companion navigation and shortcuts, keeping character identity consistent without extra WebGL instances.
+- Keep homepage artwork shared with destination pages through asset pointers; presentation-only changes must preserve mining and payment authorization.
+- The app background is React Bits GradientASCII mounted once in ThemeProvider (lazy, client-only); it replaced Heatwave.
+- Paid task campaigns publish straight into lumi_tasks inside ceyo_settle_order, so a task appears only after network-verified payment.
+- The free character is defined once as FREE_CHARACTER in character-purchase.ts; server ownership checks use it.

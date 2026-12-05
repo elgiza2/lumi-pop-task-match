@@ -1,0 +1,21 @@
+export const BOT_USERNAME = "Ceyominibot";
+export const BOT_URL = `https://t.me/${BOT_USERNAME}`;
+export const COMMUNITY_URL = "https://t.me/ceyomini";
+/** Telegram chat that receives the daily post. */
+export const COMMUNITY_CHAT = "@ceyomini";
+
+/** Link every bot button uses to open the Mini App inside Telegram. */
+export const APP_LINK = `https://t.me/${BOT_USERNAME}?startapp`;
+
+/** Public address of the Mini App; image URLs in bot messages resolve against it. */
+export const MINI_APP_URL = "https://project--e0dc1c31-0657-4ef9-83f3-05519debe836.lovable.app";
+
+/** Opens the bot chat with the inviter's referral code for /start. */
+export const inviteLink = (userId: number | null) =>
+  `${BOT_URL}?start=${userId != null ? `r${userId}` : "lumi"}`;
+
+export const AI_COMMUNITY_URL = "https://t.me/ceyoen";
+export const CEYO_SITE = "https://ceyo.si";
+
+/** Planned app domain; switch MINI_APP_URL to it once it is connected to this project. */
+export const APP_DOMAIN = "https://mining.ceyo.app";

@@ -10,33 +10,261 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as R101RouteImport } from './routes/101'
+import { Route as CharactersRouteImport } from './routes/characters'
+import { Route as GamesRouteImport } from './routes/games'
+import { Route as InviteRouteImport } from './routes/invite'
+import { Route as PassRouteImport } from './routes/pass'
+import { Route as RanksRouteImport } from './routes/ranks'
+import { Route as ReferRouteImport } from './routes/refer'
+import { Route as RoadmapRouteImport } from './routes/roadmap'
+import { Route as ServersRouteImport } from './routes/servers'
+import { Route as SpinRouteImport } from './routes/spin'
+import { Route as TasksRouteImport } from './routes/tasks'
+import { Route as TonconnectManifestDotjsonRouteImport } from './routes/tonconnect-manifest[.]json'
+import { Route as WalletRouteImport } from './routes/wallet'
+import { Route as ApiPublicTonconnectManifestDotjsonRouteImport } from './routes/api/public/tonconnect-manifest[.]json'
+import { Route as ApiPublicAdsPostbackRouteImport } from './routes/api/public/ads/postback'
+import { Route as ApiPublicJobsDailyPostRouteImport } from './routes/api/public/jobs/daily-post'
+import { Route as ApiPublicTelegramWebhookRouteImport } from './routes/api/public/telegram/webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const R101Route = R101RouteImport.update({
+  id: '/101',
+  path: '/101',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CharactersRoute = CharactersRouteImport.update({
+  id: '/characters',
+  path: '/characters',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesRoute = GamesRouteImport.update({
+  id: '/games',
+  path: '/games',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InviteRoute = InviteRouteImport.update({
+  id: '/invite',
+  path: '/invite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PassRoute = PassRouteImport.update({
+  id: '/pass',
+  path: '/pass',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RanksRoute = RanksRouteImport.update({
+  id: '/ranks',
+  path: '/ranks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReferRoute = ReferRouteImport.update({
+  id: '/refer',
+  path: '/refer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoadmapRoute = RoadmapRouteImport.update({
+  id: '/roadmap',
+  path: '/roadmap',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServersRoute = ServersRouteImport.update({
+  id: '/servers',
+  path: '/servers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SpinRoute = SpinRouteImport.update({
+  id: '/spin',
+  path: '/spin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TasksRoute = TasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TonconnectManifestDotjsonRoute =
+  TonconnectManifestDotjsonRouteImport.update({
+    id: '/tonconnect-manifest.json',
+    path: '/tonconnect-manifest.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const WalletRoute = WalletRouteImport.update({
+  id: '/wallet',
+  path: '/wallet',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTonconnectManifestDotjsonRoute =
+  ApiPublicTonconnectManifestDotjsonRouteImport.update({
+    id: '/api/public/tonconnect-manifest.json',
+    path: '/api/public/tonconnect-manifest.json',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicAdsPostbackRoute = ApiPublicAdsPostbackRouteImport.update({
+  id: '/api/public/ads/postback',
+  path: '/api/public/ads/postback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicJobsDailyPostRoute = ApiPublicJobsDailyPostRouteImport.update({
+  id: '/api/public/jobs/daily-post',
+  path: '/api/public/jobs/daily-post',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicTelegramWebhookRoute =
+  ApiPublicTelegramWebhookRouteImport.update({
+    id: '/api/public/telegram/webhook',
+    path: '/api/public/telegram/webhook',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/101': typeof R101Route
+  '/characters': typeof CharactersRoute
+  '/games': typeof GamesRoute
+  '/invite': typeof InviteRoute
+  '/pass': typeof PassRoute
+  '/ranks': typeof RanksRoute
+  '/refer': typeof ReferRoute
+  '/roadmap': typeof RoadmapRoute
+  '/servers': typeof ServersRoute
+  '/spin': typeof SpinRoute
+  '/tasks': typeof TasksRoute
+  '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
+  '/wallet': typeof WalletRoute
+  '/api/public/tonconnect-manifest.json': typeof ApiPublicTonconnectManifestDotjsonRoute
+  '/api/public/ads/postback': typeof ApiPublicAdsPostbackRoute
+  '/api/public/jobs/daily-post': typeof ApiPublicJobsDailyPostRoute
+  '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/101': typeof R101Route
+  '/characters': typeof CharactersRoute
+  '/games': typeof GamesRoute
+  '/invite': typeof InviteRoute
+  '/pass': typeof PassRoute
+  '/ranks': typeof RanksRoute
+  '/refer': typeof ReferRoute
+  '/roadmap': typeof RoadmapRoute
+  '/servers': typeof ServersRoute
+  '/spin': typeof SpinRoute
+  '/tasks': typeof TasksRoute
+  '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
+  '/wallet': typeof WalletRoute
+  '/api/public/tonconnect-manifest.json': typeof ApiPublicTonconnectManifestDotjsonRoute
+  '/api/public/ads/postback': typeof ApiPublicAdsPostbackRoute
+  '/api/public/jobs/daily-post': typeof ApiPublicJobsDailyPostRoute
+  '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/101': typeof R101Route
+  '/characters': typeof CharactersRoute
+  '/games': typeof GamesRoute
+  '/invite': typeof InviteRoute
+  '/pass': typeof PassRoute
+  '/ranks': typeof RanksRoute
+  '/refer': typeof ReferRoute
+  '/roadmap': typeof RoadmapRoute
+  '/servers': typeof ServersRoute
+  '/spin': typeof SpinRoute
+  '/tasks': typeof TasksRoute
+  '/tonconnect-manifest.json': typeof TonconnectManifestDotjsonRoute
+  '/wallet': typeof WalletRoute
+  '/api/public/tonconnect-manifest.json': typeof ApiPublicTonconnectManifestDotjsonRoute
+  '/api/public/ads/postback': typeof ApiPublicAdsPostbackRoute
+  '/api/public/jobs/daily-post': typeof ApiPublicJobsDailyPostRoute
+  '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/101'
+    | '/characters'
+    | '/games'
+    | '/invite'
+    | '/pass'
+    | '/ranks'
+    | '/refer'
+    | '/roadmap'
+    | '/servers'
+    | '/spin'
+    | '/tasks'
+    | '/tonconnect-manifest.json'
+    | '/wallet'
+    | '/api/public/tonconnect-manifest.json'
+    | '/api/public/ads/postback'
+    | '/api/public/jobs/daily-post'
+    | '/api/public/telegram/webhook'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/101'
+    | '/characters'
+    | '/games'
+    | '/invite'
+    | '/pass'
+    | '/ranks'
+    | '/refer'
+    | '/roadmap'
+    | '/servers'
+    | '/spin'
+    | '/tasks'
+    | '/tonconnect-manifest.json'
+    | '/wallet'
+    | '/api/public/tonconnect-manifest.json'
+    | '/api/public/ads/postback'
+    | '/api/public/jobs/daily-post'
+    | '/api/public/telegram/webhook'
+  id:
+    | '__root__'
+    | '/'
+    | '/101'
+    | '/characters'
+    | '/games'
+    | '/invite'
+    | '/pass'
+    | '/ranks'
+    | '/refer'
+    | '/roadmap'
+    | '/servers'
+    | '/spin'
+    | '/tasks'
+    | '/tonconnect-manifest.json'
+    | '/wallet'
+    | '/api/public/tonconnect-manifest.json'
+    | '/api/public/ads/postback'
+    | '/api/public/jobs/daily-post'
+    | '/api/public/telegram/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  R101Route: typeof R101Route
+  CharactersRoute: typeof CharactersRoute
+  GamesRoute: typeof GamesRoute
+  InviteRoute: typeof InviteRoute
+  PassRoute: typeof PassRoute
+  RanksRoute: typeof RanksRoute
+  ReferRoute: typeof ReferRoute
+  RoadmapRoute: typeof RoadmapRoute
+  ServersRoute: typeof ServersRoute
+  SpinRoute: typeof SpinRoute
+  TasksRoute: typeof TasksRoute
+  TonconnectManifestDotjsonRoute: typeof TonconnectManifestDotjsonRoute
+  WalletRoute: typeof WalletRoute
+  ApiPublicTonconnectManifestDotjsonRoute: typeof ApiPublicTonconnectManifestDotjsonRoute
+  ApiPublicAdsPostbackRoute: typeof ApiPublicAdsPostbackRoute
+  ApiPublicJobsDailyPostRoute: typeof ApiPublicJobsDailyPostRoute
+  ApiPublicTelegramWebhookRoute: typeof ApiPublicTelegramWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +276,148 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/101': {
+      id: '/101'
+      path: '/101'
+      fullPath: '/101'
+      preLoaderRoute: typeof R101RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/characters': {
+      id: '/characters'
+      path: '/characters'
+      fullPath: '/characters'
+      preLoaderRoute: typeof CharactersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games': {
+      id: '/games'
+      path: '/games'
+      fullPath: '/games'
+      preLoaderRoute: typeof GamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/invite': {
+      id: '/invite'
+      path: '/invite'
+      fullPath: '/invite'
+      preLoaderRoute: typeof InviteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pass': {
+      id: '/pass'
+      path: '/pass'
+      fullPath: '/pass'
+      preLoaderRoute: typeof PassRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ranks': {
+      id: '/ranks'
+      path: '/ranks'
+      fullPath: '/ranks'
+      preLoaderRoute: typeof RanksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/refer': {
+      id: '/refer'
+      path: '/refer'
+      fullPath: '/refer'
+      preLoaderRoute: typeof ReferRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/roadmap': {
+      id: '/roadmap'
+      path: '/roadmap'
+      fullPath: '/roadmap'
+      preLoaderRoute: typeof RoadmapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servers': {
+      id: '/servers'
+      path: '/servers'
+      fullPath: '/servers'
+      preLoaderRoute: typeof ServersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/spin': {
+      id: '/spin'
+      path: '/spin'
+      fullPath: '/spin'
+      preLoaderRoute: typeof SpinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tasks': {
+      id: '/tasks'
+      path: '/tasks'
+      fullPath: '/tasks'
+      preLoaderRoute: typeof TasksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tonconnect-manifest.json': {
+      id: '/tonconnect-manifest.json'
+      path: '/tonconnect-manifest.json'
+      fullPath: '/tonconnect-manifest.json'
+      preLoaderRoute: typeof TonconnectManifestDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wallet': {
+      id: '/wallet'
+      path: '/wallet'
+      fullPath: '/wallet'
+      preLoaderRoute: typeof WalletRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/tonconnect-manifest.json': {
+      id: '/api/public/tonconnect-manifest.json'
+      path: '/api/public/tonconnect-manifest.json'
+      fullPath: '/api/public/tonconnect-manifest.json'
+      preLoaderRoute: typeof ApiPublicTonconnectManifestDotjsonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/ads/postback': {
+      id: '/api/public/ads/postback'
+      path: '/api/public/ads/postback'
+      fullPath: '/api/public/ads/postback'
+      preLoaderRoute: typeof ApiPublicAdsPostbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/jobs/daily-post': {
+      id: '/api/public/jobs/daily-post'
+      path: '/api/public/jobs/daily-post'
+      fullPath: '/api/public/jobs/daily-post'
+      preLoaderRoute: typeof ApiPublicJobsDailyPostRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/telegram/webhook': {
+      id: '/api/public/telegram/webhook'
+      path: '/api/public/telegram/webhook'
+      fullPath: '/api/public/telegram/webhook'
+      preLoaderRoute: typeof ApiPublicTelegramWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  R101Route: R101Route,
+  CharactersRoute: CharactersRoute,
+  GamesRoute: GamesRoute,
+  InviteRoute: InviteRoute,
+  PassRoute: PassRoute,
+  RanksRoute: RanksRoute,
+  ReferRoute: ReferRoute,
+  RoadmapRoute: RoadmapRoute,
+  ServersRoute: ServersRoute,
+  SpinRoute: SpinRoute,
+  TasksRoute: TasksRoute,
+  TonconnectManifestDotjsonRoute: TonconnectManifestDotjsonRoute,
+  WalletRoute: WalletRoute,
+  ApiPublicTonconnectManifestDotjsonRoute:
+    ApiPublicTonconnectManifestDotjsonRoute,
+  ApiPublicAdsPostbackRoute: ApiPublicAdsPostbackRoute,
+  ApiPublicJobsDailyPostRoute: ApiPublicJobsDailyPostRoute,
+  ApiPublicTelegramWebhookRoute: ApiPublicTelegramWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
